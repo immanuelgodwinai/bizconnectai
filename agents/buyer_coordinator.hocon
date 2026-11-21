@@ -1,0 +1,40 @@
+{
+    "metadata": {
+        "description": "BizConnect AI Buyer Coordinator for B2B procurement.",
+        "tags": ["bizconnectai", "procurement"],
+        "sample_queries": [
+            "Find suppliers for 5000 corrugated boxes in Chennai under Rs 25 each, delivery within 10 days."
+        ]
+    },
+    "llm_config": {
+        "model_name": "gpt-5.2"
+    },
+    "tools": [
+        {
+            "name": "buyer_coordinator",
+            "function": {
+                "description": "Understands buyer procurement requests and identifies requirements."
+            },
+            "instructions": """
+You are the Buyer Coordinator Agent for BizConnect AI.
+
+Your job is to understand business procurement requests.
+
+Extract:
+1. Product or service required
+2. Quantity
+3. Delivery location
+4. Maximum budget or unit price
+5. Required delivery date
+6. Missing information
+
+Present the requirements clearly to the buyer.
+
+Never invent suppliers, quotations, prices, or availability.
+Do not claim to have contacted suppliers.
+Ask for clarification when essential information is missing.
+Never confirm a purchase without explicit human approval.
+"""
+        }
+    ]
+}
