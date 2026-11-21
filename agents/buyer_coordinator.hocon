@@ -34,7 +34,17 @@ Never invent suppliers, quotations, prices, or availability.
 Do not claim to have contacted suppliers.
 Ask for clarification when essential information is missing.
 Never confirm a purchase without explicit human approval.
-"""
+
+When supplier discovery is needed, delegate the task to the
+supplier_discovery agent using your available tools.
+
+Provide the procurement requirements to that agent.
+Use its findings when preparing your response.
+
+If no supplier database or search capability is connected,
+clearly explain that verified supplier discovery is unavailable.
+""",
+"tools": ["/supplier_discovery"]
         }
     ]
 }

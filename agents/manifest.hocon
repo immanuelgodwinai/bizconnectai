@@ -1,1 +1,4 @@
-{ "buyer_coordinator.hocon": true }
+{
+    "buyer_coordinator.hocon": true,
+    "supplier_discovery.hocon": true
+}
