@@ -1,0 +1,84 @@
+
+{
+  "schema_version": "1.0",
+  "data_type": "demonstration",
+  "supplier": {
+    "id": "demo_packaging_001",
+    "name": "Demo Packaging Solutions",
+    "industry": "Packaging Manufacturing",
+    "location": {
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "country": "India"
+    },
+    "is_demo": true
+  },
+  "currency": "INR",
+  "products": [
+    {
+      "id": "BOX-001",
+      "name": "3-Ply Corrugated Box",
+      "category": "Corrugated Boxes",
+      "specifications": {
+        "ply": 3,
+        "dimensions_mm": {
+          "length": 300,
+          "width": 250,
+          "height": 200
+        },
+        "style": "Regular Slotted Carton",
+        "printing": "Plain"
+      },
+      "unit_price": 18,
+      "minimum_order_quantity": 500,
+      "available_stock": 12000,
+      "delivery_lead_time_days": 5
+    },
+    {
+      "id": "BOX-002",
+      "name": "5-Ply Corrugated Box",
+      "category": "Corrugated Boxes",
+      "specifications": {
+        "ply": 5,
+        "dimensions_mm": {
+          "length": 300,
+          "width": 250,
+          "height": 200
+        },
+        "style": "Regular Slotted Carton",
+        "printing": "Plain"
+      },
+      "unit_price": 24,
+      "minimum_order_quantity": 1000,
+      "available_stock": 8000,
+      "delivery_lead_time_days": 7
+    },
+    {
+      "id": "BOX-003",
+      "name": "7-Ply Heavy-Duty Corrugated Box",
+      "category": "Corrugated Boxes",
+      "specifications": {
+        "ply": 7,
+        "dimensions_mm": {
+          "length": 400,
+          "width": 300,
+          "height": 300
+        },
+        "style": "Regular Slotted Carton",
+        "printing": "Plain"
+      },
+      "unit_price": 32,
+      "minimum_order_quantity": 1000,
+      "available_stock": 3000,
+      "delivery_lead_time_days": 12
+    }
+  ],
+  "commercial_terms": {
+    "gst_included": false,
+    "delivery_charges_included": false,
+    "delivery_regions": ["Chennai"],
+    "quotation_required": true,
+    "purchase_requires_approval": true
+  },
+  "disclaimer": "Fictional supplier and product data for BizConnect AI demonstration purposes only. Not a commercial offer."
+}

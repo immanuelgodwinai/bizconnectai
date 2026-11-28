@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "source": "http://127.0.0.1:8092",
+  "spec": "http://127.0.0.1:8092/openapi.json",
+  "siteOrigin": null,
+  "visited": [
+    "http://127.0.0.1:8092"
+  ],
+  "actions": [
+    {
+      "name": "get_catalogue_json_803cf48a",
+      "description": "Retrieve supplier product catalogue (GET http://127.0.0.1:8092/catalogue.json)",
+      "effect": "read",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "request": {
+        "kind": "http",
+        "url": "http://127.0.0.1:8092/catalogue.json",
+        "method": "GET",
+        "bindings": [],
+        "jsonFields": [],
+        "body": false
+      },
+      "evidence": {
+        "source": "http://127.0.0.1:8092/openapi.json",
+        "kind": "openapi"
+      },
+      "enabled": true,
+      "cors": {
+        "checks": [
+          {
+            "url": "http://127.0.0.1:8092/catalogue.json",
+            "status": "unverified",
+            "reason": "No --site-url provided."
+          }
+        ],
+        "note": "OPTIONS only; actual browser execution and response CORS remain unverified. No business operation was run."
+      }
+    }
+  ],
+  "issues": [
+    {
+      "source": "http://127.0.0.1:8092",
+      "reason": "Page JavaScript was not executed. JS-only actions require a documented API or site-owned adapter."
+    }
+  ]
+}

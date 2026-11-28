@@ -1,0 +1,67 @@
+
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Demo Packaging Solutions API",
+    "version": "1.0.0",
+    "description": "Read-only demonstration supplier catalogue API for BizConnect AI. All supplier and product data is fictional and is not a commercial offer."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8092"
+    }
+  ],
+  "paths": {
+    "/catalogue.json": {
+      "get": {
+        "operationId": "getProductCatalogue",
+        "summary": "Retrieve supplier product catalogue",
+        "description": "Returns demonstration supplier information, corrugated box specifications, unit prices, stock quantities, delivery lead times and commercial terms.",
+        "responses": {
+          "200": {
+            "description": "Product catalogue retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "schema_version": {
+                      "type": "string"
+                    },
+                    "data_type": {
+                      "type": "string"
+                    },
+                    "supplier": {
+                      "type": "object",
+                      "additionalProperties": true
+                    },
+                    "currency": {
+                      "type": "string"
+                    },
+                    "products": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true
+                      }
+                    },
+                    "commercial_terms": {
+                      "type": "object",
+                      "additionalProperties": true
+                    },
+                    "disclaimer": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Catalogue not found"
+          }
+        }
+      }
+    }
+  }
+}
