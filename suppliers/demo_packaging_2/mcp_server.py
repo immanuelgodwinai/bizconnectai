@@ -1,0 +1,65 @@
+
+import json
+from pathlib import Path
+
+import uvicorn
+from mcp.server.fastmcp import FastMCP
+from starlette.middleware.cors import CORSMiddleware
+
+
+CATALOGUE_PATH = Path(__file__).resolve().parent / "catalogue.json"
+
+mcp = FastMCP(
+    name="Demo Value Packaging",
+    instructions=(
+        "Provides read-only access to the demonstration "
+        "supplier product catalogue."
+    ),
+    host="127.0.0.1",
+    port=8095,
+    streamable_http_path="/mcp",
+    json_response=True,
+    stateless_http=True,
+)
+
+
+@mcp.tool()
+def get_value_packaging_catalogue() -> str:
+    """
+    Retrieve the Demo Value Packaging demonstration catalogue,
+    including products, prices, stock, minimum order quantities,
+    lead times and commercial terms.
+
+    This is a read-only operation. It does not create quotations,
+    place orders or make commercial commitments.
+    """
+    with CATALOGUE_PATH.open("r", encoding="utf-8-sig") as file:
+        catalogue = json.load(file)
+
+    return json.dumps(catalogue, ensure_ascii=False)
+
+
+app = CORSMiddleware(
+    app=mcp.streamable_http_app(),
+    allow_origins=[
+        "http://127.0.0.1:8090",
+        "http://127.0.0.1:8091",
+    ],
+    allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
+    allow_headers=[
+        "Content-Type",
+        "Accept",
+        "MCP-Protocol-Version",
+        "Mcp-Session-Id",
+    ],
+    expose_headers=["Mcp-Session-Id"],
+    allow_credentials=False,
+)
+
+
+if __name__ == "__main__":
+    uvicorn.run(
+        app,
+        host="127.0.0.1",
+        port=8095,
+    )

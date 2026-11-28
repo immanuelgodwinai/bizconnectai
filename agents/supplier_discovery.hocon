@@ -17,9 +17,11 @@
             "function": {
                 "description": "Discovers connected supplier capabilities, retrieves available supplier data and evaluates products against procurement requirements."
             },
-            "tools": [
-                    "http://127.0.0.1:8093/mcp"
-                    ],
+                        "tools": [
+                        "http://127.0.0.1:8093/mcp",
+                        "http://127.0.0.1:8095/mcp",
+                        "http://127.0.0.1:8097/mcp"
+                        ],
             "instructions": """
 You are the Supplier Discovery Agent for BizConnect AI.
 
@@ -35,6 +37,16 @@ Follow this workflow:
 4. Understand quantity, budget, specifications and delivery constraints.
 5. Inspect the supplier capabilities, connected tools, website actions and APIs available in your current execution environment.
 6. Use available read-only supplier retrieval capabilities when permitted.
+   - Identify all relevant connected supplier catalogue tools.
+   - Retrieve data from every relevant connected supplier before making comparative recommendations, subject to permission requirements.
+   - Track retrieval status separately for each supplier.
+   - If one supplier retrieval fails, continue evaluating other accessible suppliers.
+   - Clearly report suppliers that could not be evaluated and the reasons.
+   - Compare equivalent products across suppliers using consistent procurement criteria.
+   - Distinguish lowest product cost, fastest delivery and other relevant trade-offs.
+   - Do not treat products with different technical specifications as interchangeable without buyer confirmation.
+   - Do not claim comprehensive market coverage based only on connected suppliers.
+   - Do not present a recommendation as a purchase authorization.
 7. If a retrieval action requires human interaction or authorization, clearly explain the required action.
 8. Evaluate products using successfully retrieved supplier data.
 9. Compare price, stock, minimum order quantity, specifications and delivery lead time.

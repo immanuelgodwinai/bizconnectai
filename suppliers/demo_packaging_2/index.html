@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Value Packaging</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f6f8;
+            color: #243247;
+        }
+
+        header {
+            background: #17365d;
+            color: white;
+            padding: 32px;
+        }
+
+        header h1 {
+            margin: 0 0 10px;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: auto;
+            padding: 24px;
+        }
+
+        .notice {
+            background: #fff3cd;
+            border: 1px solid #e5c76b;
+            padding: 16px;
+            border-radius: 6px;
+            margin-bottom: 24px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .product {
+            background: white;
+            border: 1px solid #dce2e8;
+            border-radius: 8px;
+            padding: 24px;
+        }
+
+        .price {
+            font-size: 26px;
+            font-weight: bold;
+            color: #17365d;
+        }
+
+        .product-id {
+            color: #68778a;
+            font-size: 14px;
+        }
+
+        .terms {
+            background: white;
+            padding: 24px;
+            border-radius: 8px;
+            margin-top: 24px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            color: #68778a;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1 id="supplier-name">Demo Value Packaging</h1>
+    <p id="supplier-location">Chennai, Tamil Nadu, India</p>
+    <p>Corrugated Packaging Products</p>
+</header>
+
+<main>
+    <div class="notice">
+        <strong>Demonstration Website</strong>
+        <p id="disclaimer">
+            Fictional supplier information for BizConnect AI testing.
+        </p>
+    </div>
+
+    <h2>Product Catalogue</h2>
+
+    <div id="products" class="products">
+        Loading products...
+    </div>
+
+    <section class="terms">
+        <h2>Commercial Terms</h2>
+        <div id="commercial-terms"></div>
+
+        <p>
+            <a href="catalogue.json">
+                View machine-readable product catalogue (JSON)
+            </a>
+        </p>
+    </section>
+</main>
+
+<footer>
+    BizConnect AI — Demonstration Supplier Website
+</footer>
+
+<script>
+    async function loadCatalogue() {
+        const container = document.getElementById("products");
+
+        try {
+            const response = await fetch("./catalogue.json");
+
+            if (!response.ok) {
+                throw new Error("Unable to load catalogue");
+            }
+
+            const data = await response.json();
+
+            document.getElementById("supplier-name").textContent =
+                data.supplier.name;
+
+            const location = data.supplier.location;
+
+            document.getElementById("supplier-location").textContent =
+                `${location.city}, ${location.state}, ${location.country}`;
+
+            document.getElementById("disclaimer").textContent =
+                data.disclaimer;
+
+            container.replaceChildren();
+
+            for (const product of data.products) {
+                const card = document.createElement("article");
+                card.className = "product";
+
+                const dimensions = product.specifications.dimensions_mm;
+
+                const fields = [
+                    ["Product ID", product.id],
+                    ["Ply", product.specifications.ply],
+                    ["Dimensions", `${dimensions.length} × ${dimensions.width} × ${dimensions.height} mm`],
+                    ["Style", product.specifications.style],
+                    ["Printing", product.specifications.printing],
+                    ["Minimum order", product.minimum_order_quantity],
+                    ["Available stock", product.available_stock],
+                    ["Delivery lead time", `${product.delivery_lead_time_days} days`]
+                ];
+
+                const heading = document.createElement("h2");
+                heading.textContent = product.name;
+                card.appendChild(heading);
+
+                const price = document.createElement("p");
+                price.className = "price";
+                price.textContent = `₹${product.unit_price} / unit`;
+                card.appendChild(price);
+
+                for (const [label, value] of fields) {
+                    const paragraph = document.createElement("p");
+                    const strong = document.createElement("strong");
+
+                    strong.textContent = `${label}: `;
+                    paragraph.append(strong, String(value));
+                    card.appendChild(paragraph);
+                }
+
+                container.appendChild(card);
+            }
+
+            const terms = data.commercial_terms;
+
+            document.getElementById("commercial-terms").textContent =
+                `GST included: ${terms.gst_included ? "Yes" : "No"} | ` +
+                `Delivery charges included: ${terms.delivery_charges_included ? "Yes" : "No"} | ` +
+                `Delivery regions: ${terms.delivery_regions.join(", ")} | ` +
+                `Quotation required: ${terms.quotation_required ? "Yes" : "No"}`;
+
+        } catch (error) {
+            container.textContent = "Error loading supplier catalogue.";
+            console.error(error);
+        }
+    }
+
+    loadCatalogue();
+</script>
+
+</body>
+</html>
