@@ -1,11 +1,15 @@
 
 import json
 from pathlib import Path
+import sys
 
 import uvicorn
 from mcp.server.fastmcp import FastMCP
 from starlette.middleware.cors import CORSMiddleware
 
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from quotation_engine import generate_quotation
 
 CATALOGUE_PATH = Path(__file__).resolve().parent / "catalogue.json"
 
@@ -38,6 +42,30 @@ def get_value_packaging_catalogue() -> str:
 
     return json.dumps(catalogue, ensure_ascii=False)
 
+
+
+@mcp.tool()
+def get_value_packaging_quotation(
+    product_id: str,
+    quantity: int,
+    delivery_city: str,
+) -> str:
+    """
+    Generate a non-binding demonstration quotation from Demo Value Packaging.
+
+    Use a product ID retrieved from this supplier's catalogue.
+    Validates quantity, stock, MOQ and delivery region.
+    Returns pricing, specifications, validity and delivery terms.
+    Does not reserve stock, place orders or authorize purchases.
+    """
+    quotation = generate_quotation(
+        CATALOGUE_PATH,
+        product_id,
+        quantity,
+        delivery_city,
+    )
+
+    return json.dumps(quotation, ensure_ascii=False)
 
 app = CORSMiddleware(
     app=mcp.streamable_http_app(),
