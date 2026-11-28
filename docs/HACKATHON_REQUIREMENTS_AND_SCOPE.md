@@ -201,3 +201,47 @@ For every update record date, task ID, status, test evidence or commit, blocker 
 - Presentation refinements deferred to 4Q.92.
 - Scope expansion: None.
 - Next milestone: 4Q.91 - Enforced human purchase approval.
+
+### 4Q.91 - Enforced human purchase approval
+
+Status: COMPLETE - local demonstration scope
+Verification date: 2026-11-28
+
+Implementation:
+- Integrated official Agentic Web browser runtime.
+- Registered local-only irreversible simulate_purchase action.
+- Used native CRUSE action review and human confirmation.
+- Added quotation validation and page-scoped duplicate prevention.
+- Updated Buyer Coordinator purchase safety instructions.
+- No real orders, payments or stock reservations.
+
+Automated verification:
+- Purchase action tests: 24 passed, 0 failed.
+- Quotation regression tests: 17 passed, 0 failed.
+
+Live browser verification:
+- Fresh quotations retrieved from three connected suppliers.
+- Lowest-cost quotation selected: Demo Value Packaging.
+- Quantity: 5000 boxes.
+- Unit price: INR 16.
+- Product subtotal: INR 80000.
+- Chat-based approval did not execute the purchase.
+- Native confirmation dialog displayed.
+- Human cancellation produced no purchase receipt.
+- Explicit human confirmation produced a successful receipt.
+- Repeated execution of the same quotation was refused.
+
+Evidence:
+- Quotation: DEMO-Q-FA3B37BDA0B74234BDCAB088B9C93756
+- Receipt: DEMO-PO-08ad686e-7d97-47e3-9683-fe48c90a2340
+- Successful business status: simulated_purchase_completed
+- Duplicate business status: purchase_refused
+
+Known limitations:
+- Quotations are fictional, non-binding and unsigned.
+- Quotation authenticity is not independently verified.
+- Duplicate protection is limited to the loaded browser page.
+- Full product specifications are not included in purchase receipts.
+- Production transaction security and persistence are outside
+  the current demonstration implementation.
+- Public HTTPS deployment and interoperability validation remain pending.
