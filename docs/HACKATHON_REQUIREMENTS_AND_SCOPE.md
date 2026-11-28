@@ -1,0 +1,175 @@
+# BizConnect AI — Hackathon Requirements and Scope
+
+**Baseline:** 28 November 2026 | **Status:** Development | **Scope:** Frozen business functionality
+
+## 1. Objective
+Build and publicly host an interconnected Open Agentic Web application demonstrating evidence-based B2B procurement: understand buyer requirements, retrieve supplier data, compare offers, obtain non-binding demonstration quotations, and simulate a purchase only after runtime-controlled human confirmation. All suppliers and commercial data are fictional. No real orders or payments.
+
+## 2. Source of requirements
+- Official repository README, reviewed from local clone `\agentic-web`, 28 November 2026: https://github.com/cognizant-ai-labs/agentic-web
+- `docs/worldwide_agentic_web_mvp_spec.md`, especially section 6 and user-owned writes; reviewed excerpts only.
+- `skills/agentify-website/references/site_actions.md`, reviewed local copy.
+- Official submission portal: https://cognizant-agenticweb.devpost.com/ — latest rules and deliverables still to be verified.
+- Record the exact upstream commit and specification version before release. The repository is evolving. Do not treat this matrix as a certification of full compliance.
+
+## 3. Requirements-to-solution traceability
+
+Status: **Local pass** = demonstrated locally; **Partial** = some evidence exists; **Open** = not yet verified or implemented. Public acceptance is separate from local acceptance.
+
+| ID | Source / requirement | BizConnect AI solution | Status | Acceptance evidence / remaining work |
+|---|---|---|---|---|
+| H01 | README: public agentic website | Buyer and Supplier Discovery sites | Open | Both accessible on distinct public HTTPS origins |
+| H02 | README: public data-only network JSON | nsdeploy generated network and manifest | Partial | Fetch public JSON; no unresolved includes, local paths or secrets |
+| H03 | README: browser execution | Official browser runtime | Local pass | Repeat on public deployment; verify no server-side agent execution dependency |
+| H04 | README: user interaction | Buyer and Supplier Discovery chat interfaces | Local pass | Public browser interaction test |
+| H05 | README: user-selected LLM and credentials | BYOK settings | Local pass | Independent browser, user-owned key; no host-funded LLM calls or embedded key |
+| H06 | README: cross-network URL references | Buyer delegates to Supplier Discovery | Local pass | Public named network loads and runs in caller browser after consent |
+| H07 | README: grounded MCP/WebMCP capabilities | Three supplier MCP services | Local pass | Public tool discovery and calls; correct data and CORS |
+| H08 | MVP section 6: two-agent network | Add internal specialist by splitting existing responsibilities | Open | Publish a two-agent network and demonstrate internal invocation; no new business feature |
+| H09 | MVP section 6: published default router/model and user-selected path | Runtime model settings | Partial | Test documented default configuration and BYOK selection without embedding credentials |
+| H10 | MVP: user-owned writes | Native irreversible action confirmation | Open | Exact action/origin/arguments/request ID/receipt bound to reviewed proposal; decline causes no change |
+| H11 | MVP: fail closed | Runtime permissions plus business validation | Partial | Denied consent, invalid inputs, unavailable tools, unknown outcomes; no false success or unsafe retry |
+| H12 | MVP: observable execution (SHOULD) | Runtime traces and MCP logs | Partial | Show router, origins, calls, consent, errors and receipts without secrets |
+| H13 | MVP: private context and MCP disclosure | Runtime consent and peer policy | Partial | Verify destination-scoped permissions, disclosure, key isolation and public origin restrictions |
+| H14 | Site actions guidance: reversible write confirmation gap | Avoid unnecessary writes; use irreversible confirmation for simulated commitment | Open | Document runtime limitation; verify applicable spec requirements and mitigation |
+| H15 | Full MVP interoperability checklist | Release compliance review | Open | Read complete current spec, including remainder of section 6; add missing mandatory checks |
+| H16 | Devpost submission rules | Submission package | Open | Verify eligibility, deadlines, required links, video format/duration, source/license and other deliverables from current official rules |
+
+## 4. Business solution scope
+
+| ID | In-scope capability | Acceptance criterion | Status |
+|---|---|---|---|
+| B01 | Buyer requirement extraction | Product, quantity, location, budget, deadline, missing specs | Local pass |
+| B02 | Supplier discovery within connected suppliers | Retrieve three independent demo catalogues, nine products; disclose limited coverage | Local pass |
+| B03 | Competitive evaluation | Compare price, MOQ, stock, lead time and specifications; conditional eligibility and excluded charges | Local pass; wording regression needed |
+| B04 | Supplier-owned quotation calculation | Structured non-binding quote with reference, validity, product/spec, quantity, currency, unit price, subtotal, terms and exclusions | Open |
+| B05 | Quotation comparison | Retrieve actual quote responses; compare equivalent products, identify failures and missing terms | Open |
+| B06 | Human purchase approval | Runtime confirmation of selected quote; reject stale, duplicate or invalid proposals; no model-only approval | Open |
+| B07 | Simulated purchase receipt | Only after approved action; clearly fictional, no payment, no actual supplier commitment | Open |
+| B08 | End-to-end public demonstration | Buyer request through remote agent, grounded supplier tools, quote comparison, approval and receipt | Open |
+
+### Out of scope
+Dynamic discovery of unknown suppliers; separate RFQ portal; additional suppliers or industries; real purchases, payments or stock reservations; enterprise procurement/ERP; production identity or multi-tenancy; custom agent registry; optional Otari/NANDA integration unless verified mandatory. No paid hosting commitment without approval. Changes required by official rules must be recorded separately from new business features.
+
+## 5. Architecture and current baseline
+
+```mermaid
+flowchart TD
+    U[Buyer browser / BYOK] --> B[Buyer Coordinator site]
+    B --> I[Internal specialist - planned compliance adjustment]
+    B -->|Consent / remote network| S[Supplier Discovery site]
+    S --> M1[Supplier 1 MCP]
+    S --> M2[Supplier 2 MCP]
+    S --> M3[Supplier 3 MCP]
+    M1 --> C1[Demo catalogue 1]
+    M2 --> C2[Demo catalogue 2]
+    M3 --> C3[Demo catalogue 3]
+    B --> A[Native approval / simulated receipt - planned]
+```
+
+| Local port | Service |
+|---|---|
+| 8090 | Buyer Coordinator |
+| 8091 | Supplier Discovery |
+| 8092 / 8093 | Demo Packaging Solutions website / MCP |
+| 8094 / 8095 | Demo Value Packaging website / MCP |
+| 8096 / 8097 | Demo Express Packaging website / MCP |
+
+Baseline Git commit: `822641c` (multi-supplier evaluation). Clean tree and all eight listening ports verified. Commit not confirmed pushed. Three conventional supplier sites expose MCP capabilities; they are not three separate agent networks. Existing CRUSE catalogue action is for supplier 1 only. Current MCP integration uses nsdeploy proxies; direct browser MCP on static hosting remains untested.
+
+## 6. Milestone task tracker
+
+Historical master checklist baseline: 53/100 activities reported complete after design review; this is not an effort estimate. The detailed tracker below uses a separate denominator: count checked tasks / total tasks. Do not mix the two metrics. Mark tasks complete only with evidence. Update this file at each milestone checkpoint.
+
+### Foundation through 4Q.89 — completed locally
+- [x] F01 Project scaffold, environment, Git and private key configuration.
+- [x] F02 Buyer and Supplier Discovery agent definitions.
+- [x] F03 Official runtime, editable sites and local BYOK.
+- [x] F04 Cross-site delegation and consent tested.
+- [x] F05 First supplier website, catalogue and OpenAPI action.
+- [x] F06 First supplier MCP retrieval and buyer delegation tested.
+- [x] F07 Three supplier websites and nine unique products.
+- [x] F08 Three MCP endpoints with unique tool names; verified calls.
+- [x] F09 Competitive evaluation via buyer; matching MCP logs.
+- [x] F10 Commit `822641c`, clean tree and eight listening ports.
+
+### 4Q.90 — Quotation processing
+- [x] Q01 Review existing MCP and agent configuration.
+- [x] Q02 Confirm catalogue schema and official action contract.
+- [ ] Q03 Implement shared deterministic quotation calculation with validation and explicit demo validity policy.
+- [ ] Q04 Expose unique quotation tools on all three MCP servers.
+- [ ] Q05 Update both agent instructions for quote retrieval/comparison and honest source reporting.
+- [ ] Q06 Restart targeted services; verify tool registration and catalogue regression.
+- [ ] Q07 Test valid quotes, arithmetic, invalid ID, quantity, MOQ, stock and delivery region.
+- [ ] Q08 Test buyer-to-remote-agent quotation workflow, partial failure and missing terms.
+- [ ] Q09 Commit and verify clean tree.
+
+### 4Q.91 — Human approval
+- [ ] A01 Inspect installed runtime and official example; verify native action registration compatibility.
+- [ ] A02 Implement minimal site-owned simulated commitment action marked irreversible.
+- [ ] A03 Validate selected quote against trusted supplier data, expiry and exact reviewed terms; bind confirmation to action arguments.
+- [ ] A04 Prevent duplicate/stale commitment within demo state; no model-supplied approval flag as authorization.
+- [ ] A05 Show human-readable supplier, product, quantity, amount, exclusions and demo warning before confirmation.
+- [ ] A06 Test decline, absent confirmation callback, invalid input and bypass attempts; no state change.
+- [ ] A07 Test approval and receipt; handle unknown outcome without automatic retry.
+- [ ] A08 Document browser-only demo trust boundary and runtime write gap; commit.
+
+### 4Q.92 — Integration and compliance
+- [ ] I01 Record official upstream revision; review complete MVP spec and current Devpost rules; update matrix.
+- [ ] I02 Implement internal specialist using existing responsibilities; verify internal call and remote call.
+- [ ] I03 Verify default router/model and BYOK paths.
+- [ ] I04 Test full local workflow and supplier/quote failure recovery.
+- [ ] I05 Correct conditional eligibility, commercial contact wording and confirmed versus potential charges.
+- [ ] I06 Verify permission denial, peer policy, private context and secret handling.
+- [ ] I07 Verify reproducible setup, dependency versions and release checkpoint.
+
+### 4Q.93 — Hosting
+- [ ] HST01 Select compatible hosting for static browser sites and Python MCP services; prefer free tier.
+- [ ] HST02 Test static bundles; resolve any proxy dependency without moving agent reasoning server-side.
+- [ ] HST03 Deploy supplier data and MCP services over HTTPS.
+- [ ] HST04 Deploy Buyer and Supplier Discovery on distinct HTTPS origins.
+- [ ] HST05 Replace localhost references; configure public manifests, network URLs, CORS and peer policy.
+- [ ] HST06 Verify no secrets or private files in public artifacts; record deployment URLs and revision.
+
+### 4Q.94 — Public validation
+- [ ] V01 Fetch manifests/network JSON from independent browser.
+- [ ] V02 Verify default configuration and user-selected BYOK without host credentials.
+- [ ] V03 Verify internal agent and cross-origin named network execution after consent.
+- [ ] V04 Verify three public MCP catalogues and quote tools.
+- [ ] V05 Verify approved, declined and invalid simulated purchase flows.
+- [ ] V06 Verify failure handling, traces, privacy and public accessibility; record evidence against H01–H16.
+
+### 4Q.95 — Documentation and submission
+- [ ] S01 README: setup, architecture, BYOK, public links, demo data and limitations.
+- [ ] S02 Prepare repeatable demo scenario and evidence screenshots/traces.
+- [ ] S03 Prepare video and project description according to verified official rules.
+- [ ] S04 Verify required source access, licenses, links and submission checklist.
+- [ ] S05 Submit before verified deadline; record confirmation and final release revision.
+
+## 7. Release gates
+- Local workflow passes; no invented quotes or actual commitments.
+- Every mandatory official requirement has public evidence or an explicitly documented unresolved blocker; unresolved mandatory gaps prevent claiming compliance.
+- Public HTTPS, distinct agent origins, browser execution, user-controlled credentials, internal and remote calls, grounded tools and confirmation demonstrated.
+- No credentials in Git, published files or traces; no real purchases or payments.
+- Submission deliverables verified against current official rules, not assumptions.
+
+## 8. Risks and decisions
+
+| Risk / decision | Treatment |
+|---|---|
+| Internal-agent gap | Compliance adjustment only; reuse existing responsibilities |
+| Runtime ordinary writes lack confirmation | Avoid unnecessary writes; assess spec gap explicitly |
+| Native approval runtime compatibility | Inspect and test installed version; no claim of enforcement until tested |
+| Static deployment and MCP proxies | Test public direct MCP/CORS or compatible transport |
+| Demo quote validity / unknown GST and freight | Define explicit fictional validity; do not invent tax/freight or claim landed price |
+| Official rules may change | Pin reviewed revision; verify latest rules before submission |
+| Three-hour sprint | Target, not guarantee; prioritize mandatory public compliance over polish |
+
+## 9. Progress log
+
+| Date | Milestone | Evidence / decision | Next |
+|---|---|---|---|
+| 2026-11-28 | 4Q.89 | `822641c`; clean tree; ports 8090–8097 listening; multi-supplier test passed | 4Q.90 |
+| 2026-11-28 | 4Q.90 design | Catalogue schema and official site action contract reviewed; internal-agent compliance gap identified | Q03 quotation implementation |
+
+For every update record date, task ID, status, test evidence or commit, blocker and next action. Keep scope changes explicit and approved. Do not mark a local pass as public compliance.
