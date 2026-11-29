@@ -1,5 +1,13 @@
 # BizConnect AI — Hackathon Requirements and Scope
 
+> **Current release status - 30 November 2026**
+>
+> Public engineering release completed at commit 8b09526.
+> This document preserves historical development evidence.
+> For current verification and outstanding compliance gaps,
+> see [Requirements and Evidence Matrix](REQUIREMENTS_EVIDENCE_MATRIX.md).
+
+
 **Baseline:** 28 November 2026 | **Status:** Local demo verified; public release pending | **Scope:** Frozen business functionality
 
 ## 1. Objective
