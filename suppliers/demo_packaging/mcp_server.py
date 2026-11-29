@@ -5,6 +5,7 @@ import sys
 
 import uvicorn
 from mcp.server.fastmcp import FastMCP
+from mcp.server.transport_security import TransportSecuritySettings
 from starlette.middleware.cors import CORSMiddleware
 
 
@@ -12,6 +13,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from quotation_engine import generate_quotation
 
 CATALOGUE_PATH = Path(__file__).resolve().parent / "catalogue.json"
+
+ALLOWED_ORIGINS = [
+    "http://127.0.0.1:8090",
+    "http://127.0.0.1:8091",
+    "http://127.0.0.1:8100",
+    "http://127.0.0.1:8101",
+    "https://bizconnect.aimultiagentsys.com",
+    "https://discovery.aimultiagentsys.com",
+]
+
 
 mcp = FastMCP(
     name="Demo Packaging Solutions",
@@ -24,6 +35,16 @@ mcp = FastMCP(
     streamable_http_path="/mcp",
     json_response=True,
     stateless_http=True,
+    transport_security=TransportSecuritySettings(
+        enable_dns_rebinding_protection=True,
+        allowed_hosts=[
+            "127.0.0.1:8093",
+            "localhost:8093",
+            "solutions.aimultiagentsys.com",
+            "solutions.aimultiagentsys.com:443",
+        ],
+        allowed_origins=ALLOWED_ORIGINS,
+    ),
 )
 
 
@@ -69,12 +90,7 @@ def get_packaging_quotation(
 
 app = CORSMiddleware(
     app=mcp.streamable_http_app(),
-    allow_origins=[
-        "http://127.0.0.1:8090",
-        "http://127.0.0.1:8091",
-        "http://127.0.0.1:8100",
-        "http://127.0.0.1:8101",
-    ],
+    allow_origins=ALLOWED_ORIGINS,
     allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
     allow_headers=[
         "Content-Type",
