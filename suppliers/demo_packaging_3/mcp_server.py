@@ -72,6 +72,8 @@ app = CORSMiddleware(
     allow_origins=[
         "http://127.0.0.1:8090",
         "http://127.0.0.1:8091",
+        "http://127.0.0.1:8100",
+        "http://127.0.0.1:8101",
     ],
     allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
     allow_headers=[
