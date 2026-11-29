@@ -1,0 +1,140 @@
+server {
+
+    server_name discovery.aimultiagentsys.com;
+
+    root /var/www/aimultiagentsys/discovery;
+    index index.html;
+
+    location = /supplier_discovery {
+        try_files /index.html =404;
+    }
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    location = /agent-manifest.json {
+        add_header Access-Control-Allow-Origin "*" always;
+        add_header Access-Control-Allow-Methods "GET, HEAD, OPTIONS" always;
+        add_header Cache-Control "no-store" always;
+
+        if ($request_method = OPTIONS) {
+            return 204;
+        }
+
+        try_files $uri =404;
+    }
+
+
+    location = /supplier_discovery.network.json {
+        add_header Access-Control-Allow-Origin "*" always;
+        add_header Access-Control-Allow-Methods "GET, HEAD, OPTIONS" always;
+        add_header Cache-Control "no-store" always;
+
+        if ($request_method = OPTIONS) {
+            return 204;
+        }
+
+        try_files $uri =404;
+    }
+
+
+    location = /links.json {
+        add_header Access-Control-Allow-Origin "*" always;
+        add_header Access-Control-Allow-Methods "GET, HEAD, OPTIONS" always;
+        add_header Cache-Control "no-store" always;
+
+        if ($request_method = OPTIONS) {
+            return 204;
+        }
+
+        try_files $uri =404;
+    }
+
+
+    location = /agent-mcp.json {
+        add_header Access-Control-Allow-Origin "*" always;
+        add_header Access-Control-Allow-Methods "GET, HEAD, OPTIONS" always;
+        add_header Cache-Control "no-store" always;
+
+        if ($request_method = OPTIONS) {
+            return 204;
+        }
+
+        try_files $uri =404;
+    }
+
+
+    location = /.well-known/nsdeploy.json {
+        add_header Access-Control-Allow-Origin "*" always;
+        add_header Access-Control-Allow-Methods "GET, HEAD, OPTIONS" always;
+        add_header Cache-Control "no-store" always;
+
+        if ($request_method = OPTIONS) {
+            return 204;
+        }
+
+        try_files $uri =404;
+    }
+
+
+    location = /.well-known/nsdeploy-agent.json {
+        add_header Access-Control-Allow-Origin "*" always;
+        add_header Access-Control-Allow-Methods "GET, HEAD, OPTIONS" always;
+        add_header Cache-Control "no-store" always;
+
+        if ($request_method = OPTIONS) {
+            return 204;
+        }
+
+        try_files $uri =404;
+    }
+
+
+    location = /action-bridge.html {
+        add_header Content-Security-Policy "frame-ancestors 'self' https://bizconnect.aimultiagentsys.com" always;
+        add_header Cache-Control "no-store" always;
+        try_files $uri =404;
+    }
+
+
+    location = /runtime/sandbox-worker.js {
+        add_header Content-Security-Policy "default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'" always;
+        try_files $uri =404;
+    }
+
+    location ~ /\. {
+        deny all;
+    }
+
+    location = /_headers {
+        deny all;
+    }
+
+    location = /STATIC_HOSTING.md {
+        deny all;
+    }
+
+
+    listen [::]:443 ssl; # managed by Certbot
+    listen 443 ssl; # managed by Certbot
+    ssl_certificate /etc/letsencrypt/live/aimultiagentsys.com/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/aimultiagentsys.com/privkey.pem; # managed by Certbot
+    include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
+
+}
+server {
+    if ($host = discovery.aimultiagentsys.com) {
+        return 301 https://$host$request_uri;
+    } # managed by Certbot
+
+
+    listen 80;
+    listen [::]:80;
+
+    server_name discovery.aimultiagentsys.com;
+    return 404; # managed by Certbot
+
+
+}

@@ -1,0 +1,2 @@
+nsdeploy @ git+https://github.com/cognizant-ai-lab/nsdeploy.git@486ecf26aa8775963f9b765f894734bef1ac9817
+neuro-san==0.7.27
