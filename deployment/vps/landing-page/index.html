@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AI MultiAgent Systems helps businesses explore intelligent automation, smarter procurement and connected business operations.">
+<meta name="theme-color" content="#102b49">
+<title>AI MultiAgent Systems | A Smarter Way to Do Business</title>
+<style>
+:root {
+    --navy: #102b49;
+    --blue: #1759b0;
+    --sky: #60a5fa;
+    --ink: #172f48;
+    --muted: #52677d;
+    --light: #f0f5fb;
+    --line: #dce5ef;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+    color: var(--ink);
+    background: #fff;
+    line-height: 1.7;
+}
+a { color: inherit; }
+a:focus-visible {
+    outline: 3px solid #60a5fa;
+    outline-offset: 5px;
+}
+.container {
+    width: min(1180px, 90%);
+    margin: auto;
+}
+header {
+    background: white;
+    border-bottom: 1px solid var(--line);
+}
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding: 20px 0;
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 19px;
+    font-weight: 750;
+    text-decoration: none;
+}
+.logo { width: 40px; height: 40px; }
+.nav-links {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+.nav-links a {
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+.hero {
+    padding: 95px 0;
+    background: linear-gradient(135deg, #fff, #edf5ff);
+}
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 65px;
+}
+.eyebrow {
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+h1, h2, h3 { line-height: 1.2; }
+h1 {
+    font-size: clamp(38px, 5vw, 66px);
+    letter-spacing: -2px;
+    margin: 0 0 25px;
+}
+h2 {
+    font-size: clamp(28px, 3.5vw, 42px);
+    letter-spacing: -1px;
+    margin: 0 0 20px;
+}
+h3 { font-size: 21px; margin: 0 0 12px; }
+p { margin: 0 0 18px; }
+.lead { font-size: 19px; color: var(--muted); }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+.btn {
+    display: inline-block;
+    padding: 13px 23px;
+    border-radius: 7px;
+    font-weight: 650;
+    font-size: 15px;
+    text-decoration: none;
+    background: var(--blue);
+    color: white;
+    border: 1px solid var(--blue);
+}
+.btn:hover { background: #104687; color: white; }
+.btn-outline {
+    background: transparent;
+    color: var(--blue);
+    border-color: #a8bfd9;
+}
+section { padding: 76px 0; }
+.section-intro { max-width: 780px; margin-bottom: 35px; }
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+.card {
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 28px;
+    background: white;
+}
+.card p { color: var(--muted); margin-bottom: 0; }
+.number {
+    font-size: 13px;
+    font-weight: 750;
+    color: var(--blue);
+    margin-bottom: 18px;
+    letter-spacing: 1px;
+}
+.hero-panel {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 32px;
+    box-shadow: 0 20px 60px #173f6d12;
+}
+.process-step {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+}
+.process-step:last-child { border-bottom: 0; }
+.step-icon {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #e9f2ff;
+    color: var(--blue);
+    display: grid;
+    place-items: center;
+    font-weight: 750;
+}
+.process-step p { margin: 4px 0 0; font-size: 14px; }
+.light { background: var(--light); }
+.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: center;
+}
+.tag {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 5px;
+    background: #e4efff;
+    color: #174b88;
+    font-size: 12px;
+    font-weight: 650;
+    margin-bottom: 18px;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+th, td {
+    padding: 15px 10px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+}
+th { color: var(--muted); font-size: 12px; }
+td:nth-child(2), td:nth-child(3) { white-space: nowrap; }
+.table-wrap { overflow-x: auto; }
+.industry {
+    border-top: 3px solid var(--blue);
+}
+.tech {
+    background: #081625;
+    color: #e7effa;
+}
+.tech .eyebrow { color: var(--sky); }
+.tech .lead, .tech .muted { color: #afc2d8; }
+.tech .card {
+    background: #11263d;
+    border-color: #29415b;
+}
+.tech .card p { color: #afc2d8; }
+.tech .btn-outline { color: #c3ddff; border-color: #476686; }
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 35px 0;
+}
+.stat {
+    background: #11263d;
+    border: 1px solid #29415b;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+}
+.stat strong {
+    display: block;
+    font-size: 40px;
+    color: var(--sky);
+}
+.network {
+    display: grid;
+    grid-template-columns: 1fr 40px 1fr 40px 1fr;
+    align-items: center;
+    gap: 8px;
+    padding: 30px;
+    border: 1px solid #29415b;
+    border-radius: 14px;
+    background: #0d2033;
+    margin: 30px 0;
+}
+.node {
+    background: #16334f;
+    border: 1px solid #4779a9;
+    border-radius: 9px;
+    padding: 20px 12px;
+    text-align: center;
+    font-size: 14px;
+}
+.node small { display: block; color: #b6cbe1; }
+.arrow { color: var(--sky); text-align: center; font-size: 24px; }
+.suppliers { display: grid; gap: 10px; }
+.resource-links {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+.resource-links a {
+    background: #11263d;
+    border: 1px solid #29415b;
+    border-radius: 8px;
+    padding: 17px;
+    text-decoration: none;
+}
+.resource-links a:hover { border-color: var(--sky); }
+footer {
+    background: #050e19;
+    color: #a7bbd0;
+    padding: 35px 0;
+    font-size: 13px;
+}
+footer strong { color: white; font-size: 17px; }
+@media (max-width: 900px) {
+    .hero-grid, .two-col { grid-template-columns: 1fr; gap: 30px; }
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .tech-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero { padding: 60px 0; }
+}
+@media (max-width: 540px) {
+    section { padding: 50px 0; }
+    .nav-links { gap: 15px; }
+    .grid, .tech-grid, .resource-links { grid-template-columns: 1fr; }
+    .stats { gap: 8px; }
+    .stat { padding: 12px 5px; font-size: 12px; }
+    .stat strong { font-size: 30px; }
+    .network { grid-template-columns: 1fr; padding: 18px; }
+    .arrow { transform: rotate(90deg); }
+    .card, .hero-panel { padding: 22px; }
+    h1 { letter-spacing: -1px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+<nav class="container" aria-label="Main navigation">
+    <a class="brand" href="/">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+            <g fill="none" stroke="#1759b0" stroke-width="2.5">
+                <path d="M24 7L7 36H41Z M24 7V27 M7 36L24 27L41 36"/>
+            </g>
+            <g fill="#1759b0">
+                <circle cx="24" cy="7" r="5"/>
+                <circle cx="7" cy="36" r="5"/>
+                <circle cx="41" cy="36" r="5"/>
+                <circle cx="24" cy="27" r="5"/>
+            </g>
+        </svg>
+        AI MultiAgent Systems
+    </a>
+    <div class="nav-links">
+        <a href="#benefits">Business Benefits</a>
+        <a href="#solutions">Solutions</a>
+        <a href="#industries">Industries</a>
+        <a href="#technology">Technology</a>
+    </div>
+</nav>
+</header>
+
+<main>
+<section class="hero">
+<div class="container hero-grid">
+    <div>
+        <div class="eyebrow">A smarter way to do business</div>
+        <h1>Less manual work. Better decisions. More time to grow.</h1>
+        <p class="lead">
+            Imagine spending less time searching for suppliers,
+            comparing quotations and coordinating everyday operations,
+            and more time growing your business.
+        </p>
+        <p class="muted">
+            We are building intelligent solutions that help businesses
+            simplify operations, connect with partners and make informed
+            decisions while keeping people in control.
+        </p>
+        <div class="actions">
+            <a class="btn" href="#solutions">Explore our solutions</a>
+            <a class="btn btn-outline" href="#how-it-works">See how it works</a>
+        </div>
+    </div>
+    <div class="hero-panel" id="how-it-works">
+        <div class="eyebrow">Business made simpler</div>
+        <h3>From a requirement to a decision</h3>
+        <div class="process-step">
+            <div class="step-icon">1</div>
+            <div><strong>Tell us what you need</strong>
+            <p class="muted">Describe your business requirement in everyday language.</p></div>
+        </div>
+        <div class="process-step">
+            <div class="step-icon">2</div>
+            <div><strong>Let the system do the groundwork</strong>
+            <p class="muted">Find relevant options and collect information from business partners.</p></div>
+        </div>
+        <div class="process-step">
+            <div class="step-icon">3</div>
+            <div><strong>Compare your options</strong>
+            <p class="muted">Evaluate costs, availability and delivery timelines.</p></div>
+        </div>
+        <div class="process-step">
+            <div class="step-icon">4</div>
+            <div><strong>You make the final decision</strong>
+            <p class="muted">Stay in control of important business commitments.</p></div>
+        </div>
+    </div>
+</div>
+</section>
+
+<section id="benefits">
+<div class="container">
+    <div class="section-intro">
+        <div class="eyebrow">Designed around your business</div>
+        <h2>Focus on growing your business.</h2>
+        <p class="lead">Let intelligent automation help with the repetitive work behind it.</p>
+    </div>
+    <div class="grid">
+        <article class="card">
+            <div class="number">01 / TIME</div>
+            <h3>Save time</h3>
+            <p>Reduce repetitive searches, information gathering and manual coordination.</p>
+        </article>
+        <article class="card">
+            <div class="number">02 / COST</div>
+            <h3>Manage costs</h3>
+            <p>Compare available alternatives before making purchasing decisions.</p>
+        </article>
+        <article class="card">
+            <div class="number">03 / CONNECTION</div>
+            <h3>Connect with partners</h3>
+            <p>Explore simpler ways to collaborate with suppliers and other businesses.</p>
+        </article>
+        <article class="card">
+            <div class="number">04 / CONTROL</div>
+            <h3>Stay in control</h3>
+            <p>Keep people responsible for important approvals and business decisions.</p>
+        </article>
+    </div>
+</div>
+</section>
+
+<section class="light" id="solutions">
+<div class="container two-col">
+    <div>
+        <div class="eyebrow">Our first working solution</div>
+        <span class="tag">Interactive demonstration</span>
+        <h2>Meet BizConnect AI</h2>
+        <p class="lead">A smarter way to find suppliers, obtain quotations and make informed purchasing decisions.</p>
+        <p>
+            Imagine that your business needs 5,000 packaging boxes.
+            You have a budget and a delivery deadline, but you need to
+            find the right supplier.
+        </p>
+        <p>
+            Instead of visiting several websites and manually comparing
+            quotations, describe your requirement to BizConnect AI.
+            It helps gather and compare available offers so that you
+            can choose what works best for your business.
+        </p>
+        <div class="actions">
+            <a class="btn" href="https://bizconnect.aimultiagentsys.com/buyer_coordinator">Try BizConnect AI &rarr;</a>
+        </div>
+        <p class="small muted" style="margin-top:15px">
+            Hackathon demonstration using fictional suppliers.
+            An AI provider API key is required to run the interactive workflow.
+            No real orders or payments are processed.
+        </p>
+    </div>
+    <div class="card">
+        <h3>One requirement. Multiple options.</h3>
+        <p class="small">Illustrative comparison for 5,000 corrugated boxes.</p>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>Supplier</th><th>Cost</th><th>Delivery</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Value Packaging</td><td>&#8377;80,000</td><td>9 days</td></tr>
+                    <tr><td>Packaging Solutions</td><td>&#8377;90,000</td><td>5 days</td></tr>
+                    <tr><td>Express Packaging</td><td>&#8377;1,05,000</td><td>2 days</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="small" style="margin-top:18px">
+            Fictional quotations, excluding taxes and delivery charges.
+        </p>
+        <div class="tag" style="margin-top:20px;margin-bottom:0">
+            Your business. Your decision.
+        </div>
+    </div>
+</div>
+</section>
+
+<section id="industries">
+<div class="container">
+    <div class="section-intro">
+        <div class="eyebrow">Beyond procurement</div>
+        <h2>A vision for connected businesses across industries.</h2>
+        <p class="lead">
+            Procurement is our starting point. The same approach
+            could help simplify many other business operations.
+        </p>
+    </div>
+    <div class="grid">
+        <article class="card industry">
+            <h3>Manufacturing</h3>
+            <p>Supplier coordination, material procurement and supply chain operations.</p>
+        </article>
+        <article class="card industry">
+            <h3>Retail</h3>
+            <p>Inventory replenishment, product sourcing and supplier comparisons.</p>
+        </article>
+        <article class="card industry">
+            <h3>Logistics</h3>
+            <p>Transport coordination, service discovery and delivery planning.</p>
+        </article>
+        <article class="card industry">
+            <h3>Hospitality</h3>
+            <p>Supplier management, purchasing and everyday operational coordination.</p>
+        </article>
+    </div>
+    <p class="small muted" style="margin-top:20px">
+        These are potential future applications, not currently available products.
+    </p>
+</div>
+</section>
+
+<section class="tech" id="technology">
+<div class="container">
+    <div class="section-intro">
+        <div class="eyebrow">For developers, architects and technology leaders</div>
+        <h2>Built on the open Agentic Web.</h2>
+        <p class="lead">
+            Independently hosted agent networks collaborating across
+            web origins through published capabilities, grounded tool
+            execution and human-supervised business actions.
+        </p>
+    </div>
+
+    <div class="network" aria-label="Buyer agent connects to supplier discovery, which connects to three demonstration suppliers">
+        <div class="node">
+            Buyer Coordinator
+            <small>Browser-executed agent</small>
+        </div>
+        <div class="arrow">&rarr;</div>
+        <div class="node">
+            Supplier Discovery
+            <small>Discovery and quotation agents</small>
+        </div>
+        <div class="arrow">&rarr;</div>
+        <div class="suppliers">
+            <div class="node">Packaging Solutions<small>MCP</small></div>
+            <div class="node">Value Packaging<small>MCP</small></div>
+            <div class="node">Express Packaging<small>MCP</small></div>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="stat"><strong>3</strong>Collaborating AI agents</div>
+        <div class="stat"><strong>3</strong>Demo suppliers</div>
+        <div class="stat"><strong>84</strong>Verification checks passed</div>
+    </div>
+
+    <h2>Technology foundations</h2>
+    <div class="tech-grid">
+        <article class="card">
+            <h3>Multi-agent orchestration</h3>
+            <p>Neuro-SAN declarative agent networks with specialised responsibilities.</p>
+        </article>
+        <article class="card">
+            <h3>Open interoperability</h3>
+            <p>Worldwide Agentic Web manifests, published networks and cross-site links.</p>
+        </article>
+        <article class="card">
+            <h3>Grounded tool execution</h3>
+            <p>Model Context Protocol and discoverable OpenAPI-based site actions.</p>
+        </article>
+        <article class="card">
+            <h3>Browser execution</h3>
+            <p>nsDeploy-powered agent execution and cross-origin collaboration.</p>
+        </article>
+        <article class="card">
+            <h3>Bring Your Own Key</h3>
+            <p>User-configured language model credentials without a shared publisher API key.</p>
+        </article>
+        <article class="card">
+            <h3>Human supervision</h3>
+            <p>Deterministic business validation and explicit confirmation for simulated purchasing.</p>
+        </article>
+    </div>
+
+    <h2 style="margin-top:55px">Explore the technology</h2>
+    <div class="resource-links">
+        <a href="https://github.com/immanuelgodwinai/bizconnectai">GitHub source code &rarr;</a>
+        <a href="https://github.com/immanuelgodwinai/bizconnectai/blob/main/docs/ARCHITECTURE.md">Technical architecture &rarr;</a>
+        <a href="https://bizconnect.aimultiagentsys.com/agent-manifest.json">Buyer agent manifest &rarr;</a>
+        <a href="https://discovery.aimultiagentsys.com/agent-manifest.json">Discovery agent manifest &rarr;</a>
+        <a href="https://discovery.aimultiagentsys.com/supplier_discovery">Supplier discovery agent &rarr;</a>
+        <a href="https://github.com/immanuelgodwinai/bizconnectai/blob/main/docs/REQUIREMENTS_EVIDENCE_MATRIX.md">Verification evidence &rarr;</a>
+        <a href="https://solutions.aimultiagentsys.com">Demo Packaging Solutions &rarr;</a>
+        <a href="https://value.aimultiagentsys.com">Demo Value Packaging &rarr;</a>
+        <a href="https://express.aimultiagentsys.com">Demo Express Packaging &rarr;</a>
+        <a href="https://worldwideagenticweb.org">Worldwide Agentic Web &rarr;</a>
+    </div>
+
+    <p class="small muted" style="margin-top:30px">
+        BizConnect AI was developed for the Cognizant Open Agentic Web
+        Challenge. The project demonstrates selected interoperability
+        scenarios and simulated business transactions. Full specification
+        conformance and commercial transaction readiness are not claimed.
+        Verification counts reflect development and deployment milestones.
+    </p>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">
+    <strong>AI MultiAgent Systems</strong>
+    <p>Connecting businesses. Simplifying operations. Enabling intelligent collaboration.</p>
+    <p>2026 AI MultiAgent Systems | BizConnect AI open-source demonstration | Apache License 2.0 applies to the project source code.</p>
+</div>
+</footer>
+
+</body>
+</html>
